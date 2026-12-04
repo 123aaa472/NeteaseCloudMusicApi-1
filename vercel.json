@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/(.*)","destination":"/api"}],"functions":{"api/index.js":{"maxDuration":60}},"cleanUrls":false}
+{"rewrites":[{"source":"/(.*)","destination":"/api"}],"functions":{"api/index.js":{"maxDuration":60,"includeFiles":["module/**","util/**","data/**","public/**"]}}}
