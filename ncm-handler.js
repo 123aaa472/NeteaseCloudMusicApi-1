@@ -1,0 +1,1 @@
+let p=null;const g=()=>{if(!p){p=require('./server').serveNcmApi({checkVersion:false,port:0}).catch(e=>{p=null;throw e})}return p};module.exports=async(req,res)=>{const a=await g();return a(req,res)};
