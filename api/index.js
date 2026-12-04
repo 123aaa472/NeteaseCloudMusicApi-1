@@ -1,1 +1,1 @@
-let p=null;const g=()=>{if(!p){p=require('../server').serveNcmApi({checkVersion:false,port:0}).catch(e=>{p=null;throw e})}return p};module.exports=async(req,res)=>{const a=await g();return a(req,res)};
+let p=null;const http=require('http');http.Server.prototype.listen=function(...a){const cb=a.find(x=>typeof x==='function');if(cb)process.nextTick(cb);return this};const g=()=>{if(!p){p=require('../server').serveNcmApi({checkVersion:false,port:0}).catch(e=>{p=null;throw e})}return p};module.exports=async(req,res)=>{const a=await g();return a(req,res)};
